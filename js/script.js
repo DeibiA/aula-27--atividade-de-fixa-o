@@ -207,13 +207,8 @@ simularBackupNuvem(jogosIniciais.length);
 
 
 //--- Exercicio 8
-// --- 1. Carregar biblioteca do localStorage ou iniciar com jogosIniciais ---
-let biblioteca = JSON.parse(localStorage.getItem("gamevault_jogos"));
-console.log(biblioteca === false)
-if (!biblioteca.length === 0) {
-    biblioteca = [...jogosIniciais];
-    localStorage.setItem("gamevault_jogos", JSON.stringify(biblioteca));
-}
+
+let biblioteca = JSON.parse(localStorage.getItem("gamevault_jogos")) || [...jogosIniciais];
 
 
 function renderizarBiblioteca(lista) {
@@ -225,20 +220,20 @@ function renderizarBiblioteca(lista) {
         li.classList.add("jogo-item");
 
         const notaClass = jogo.nota >= 8.5 ? "alta" : (jogo.nota < 6 ? "baixa" : "");
-
+        
         li.innerHTML = `
-            <h3>${jogo.titulo}</h3>
-            <p><strong>Gênero:</strong> ${jogo.genero}</p>
-            <p><strong>Horas jogadas:</strong> ${jogo.horas}</p>
-            <span class="nota ${notaClass}">${jogo.nota.toFixed(1)}</span>
+        <h3>${jogo.titulo}</h3>
+        <p><strong>Gênero:</strong> ${jogo.genero}</p>
+        <p><strong>Horas jogadas:</strong> ${jogo.horas}</p>
+        <span class="nota ${notaClass}">${jogo.nota.toFixed(1)}</span>
         `;
-
+        
         ul.appendChild(li);
-    });
-
+      });
+      
     const totalJogos = lista.length;
-    const totalHoras = lista.reduce((acc, jogo) => acc + jogo.horas, 0);
-    const mediaNotas = lista.reduce((acc, jogo) => acc + jogo.nota, 0) / totalJogos;
+    const totalHoras = lista.reduce((acomulador, jogo) => acomulador + jogo.horas, 0);
+    const mediaNotas = lista.reduce((acomulador, jogo) => acomulador + jogo.nota, 0) / totalJogos;
 
     document.querySelector("#total-jogos").textContent = totalJogos;
     document.querySelector("#total-horas").textContent = totalHoras;
@@ -246,3 +241,32 @@ function renderizarBiblioteca(lista) {
 }
 
 renderizarBiblioteca(biblioteca);
+/* 
+   EXERCÍCIO 9 (Formulário, Validação, preventDefault & Persistência):
+   - Escute o evento "submit" de #form-jogo impedindo o recarregamento da página.
+   - Leia os campos #input-titulo, #input-genero, #input-horas e #input-nota.
+  - Valide: título e gênero não podem estar vazios, horas deve ser >= 0 e nota
+    deve estar entre 0 e 10.
+
+
+   - Se for inválido: exiba mensagem de erro em #mensagem-form (classe "erro")
+     e interrompa com return.
+   - Se for válido: adicione o novo objeto à biblioteca, salve no localStorage
+     com JSON.stringify(), exiba mensagem de sucesso (classe "sucesso"), limpe
+     o formulário com reset() e atualize a tela! */
+
+let formuJogo = document.querySelector("#form-jogo");
+formuJogo.addEventListener( "submit", (e) => e.preventDefault);
+
+let inputTitulo = document.querySelector("#input-titulo");
+let inputgenero = document.querySelector("#input-genero");
+let inputHoras = document.querySelector("#input-horas");
+let inputNota = document.querySelector("#input-nota");
+
+if (inputTitulo === "" && inputgenero === "") {
+  return "Por favor, preencha os campos obrigatorios"
+}
+
+if (inputHoras >= 0 && inputNota > 0 && inputNota < 10){
+  
+}
